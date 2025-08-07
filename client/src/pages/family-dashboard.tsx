@@ -30,10 +30,10 @@ const familyMembers = [
     nextAppointment: "2024-03-15",
     conditions: ["None"],
     vitals: {
-      heartRate: { value: 78, emoji: "❤️", status: "Normal", color: "text-vitals-healthy", trend: "stable" },
-      bloodPressure: { value: "120/80", emoji: "🩸", status: "Optimal", color: "text-vitals-healthy", trend: "improving" },
-      oxygen: { value: "99%", emoji: "🫁", status: "Excellent", color: "text-vitals-healthy", trend: "stable" },
-      temperature: { value: "98.4°F", emoji: "🌡️", status: "Normal", color: "text-vitals-healthy", trend: "stable" }
+      heartRate: { value: 78, icon: Heart, status: "Normal", color: "text-vitals-healthy", trend: "stable" },
+      bloodPressure: { value: "120/80", icon: Droplets, status: "Optimal", color: "text-vitals-healthy", trend: "improving" },
+      oxygen: { value: "99%", icon: Wind, status: "Excellent", color: "text-vitals-healthy", trend: "stable" },
+      temperature: { value: "98.4°F", icon: Thermometer, status: "Normal", color: "text-vitals-healthy", trend: "stable" }
     },
     medications: [
       { name: "Vitamin D3", adherence: 92, status: "Good" },
@@ -59,10 +59,10 @@ const familyMembers = [
     nextAppointment: "2024-02-10",
     conditions: ["Hypertension", "Pre-diabetes"],
     vitals: {
-      heartRate: { value: 95, emoji: "❤️", status: "Elevated", color: "text-vitals-warning", trend: "increasing" },
-      bloodPressure: { value: "140/90", emoji: "🩸", status: "High", color: "text-vitals-warning", trend: "concerning" },
-      oxygen: { value: "98%", emoji: "🫁", status: "Good", color: "text-vitals-healthy", trend: "stable" },
-      temperature: { value: "98.6°F", emoji: "🌡️", status: "Normal", color: "text-vitals-healthy", trend: "stable" }
+      heartRate: { value: 95, icon: Heart, status: "Elevated", color: "text-vitals-warning", trend: "increasing" },
+      bloodPressure: { value: "140/90", icon: Droplets, status: "High", color: "text-vitals-warning", trend: "concerning" },
+      oxygen: { value: "98%", icon: Wind, status: "Good", color: "text-vitals-healthy", trend: "stable" },
+      temperature: { value: "98.6°F", icon: Thermometer, status: "Normal", color: "text-vitals-healthy", trend: "stable" }
     },
     medications: [
       { name: "Amlodipine", adherence: 94, status: "Excellent" },
@@ -132,12 +132,12 @@ export default function FamilyDashboard() {
 
   const getActivityIcon = (type: string) => {
     switch (type) {
-      case "exercise": return "🏃‍♀️";
-      case "medication": return "💊";
-      case "vital": return "📊";
-      case "alert": return "🚨";
-      case "appointment": return "📅";
-      default: return "📝";
+      case "exercise": return Activity;
+      case "medication": return Pill;
+      case "vital": return BarChart3;
+      case "alert": return AlertTriangle;
+      case "appointment": return Calendar;
+      default: return FileText;
     }
   };
 
@@ -320,7 +320,9 @@ export default function FamilyDashboard() {
                   className="bg-white/60 rounded-2xl p-4 text-center hover:bg-white/80 transition-all"
                   whileHover={{ y: -2, scale: 1.02 }}
                 >
-                  <div className="text-3xl mb-3">{vital.emoji}</div>
+                  <div className="w-12 h-12 bg-white/80 rounded-2xl flex items-center justify-center mb-3">
+                    <vital.icon className={`w-6 h-6 ${vital.color}`} />
+                  </div>
                   <div className={`font-mono text-xl font-bold ${vital.color}`}>
                     {vital.value}
                   </div>
@@ -467,7 +469,17 @@ export default function FamilyDashboard() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
               >
-                <div className="text-2xl">{getActivityIcon(activity.type)}</div>
+                <div className="w-10 h-10 bg-white/80 rounded-xl flex items-center justify-center">
+                  {(() => {
+                    const IconComponent = getActivityIcon(activity.type);
+                    const iconColor = activity.type === 'alert' ? 'text-red-500' :
+                                     activity.type === 'medication' ? 'text-blue-500' :
+                                     activity.type === 'exercise' ? 'text-green-500' :
+                                     activity.type === 'appointment' ? 'text-purple-500' :
+                                     'text-gray-600';
+                    return <IconComponent className={`w-5 h-5 ${iconColor}`} />;
+                  })()}
+                </div>
                 <div className="flex-1">
                   <p className="font-medium text-gray-800">{activity.activity}</p>
                   <p className="text-sm text-gray-500">{activity.time}</p>
