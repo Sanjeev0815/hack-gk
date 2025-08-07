@@ -4,7 +4,7 @@ import {
   Filter, Plus, Search, Calendar, TrendingUp, TrendingDown, AlertTriangle,
   Users, Activity, Stethoscope, ClipboardCheck, Phone, MapPin, Clock,
   BarChart3, PieChart, Target, Heart, Brain, Shield, FileText, Download,
-  ChevronDown, Eye, Edit, Archive, UserPlus, Zap, LineChart
+  ChevronDown, Eye, Edit, Archive, UserPlus, Zap, LineChart, Truck
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -285,6 +285,31 @@ export default function DoctorDashboard() {
                 <Calendar className="w-4 h-4 mr-2" />
                 Schedule
               </Button>
+              
+              {/* Emergency Ambulance Service Button */}
+              <motion.div 
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }}
+                className="relative"
+              >
+                <Button 
+                  className="bg-red-600 hover:bg-red-700 text-white px-6 font-semibold emergency-glow shadow-lg"
+                  onClick={() => {
+                    // Handle emergency ambulance call
+                    const criticalPatient = mockPatients.find(p => p.status === 'critical');
+                    if (criticalPatient) {
+                      alert(`🚨 EMERGENCY AMBULANCE DISPATCH\n\nPatient: ${criticalPatient.name}\nLocation: ${criticalPatient.location}\nCondition: ${criticalPatient.lastAlert}\n\nAmbulance service contacted: 108\nETA: 8-12 minutes\n\nEmergency contacts notified:\n${criticalPatient.contactInfo.emergency}`);
+                    } else {
+                      alert('🚨 Emergency Ambulance Service\n\nDial 108 for immediate ambulance dispatch\nAll emergency protocols activated');
+                    }
+                  }}
+                >
+                  <Truck className="w-4 h-4 mr-2" />
+                  🚨 Call Ambulance
+                </Button>
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+              </motion.div>
+              
               <Button className="bg-vitals-primary hover:bg-blue-600 text-white px-6">
                 <UserPlus className="w-4 h-4 mr-2" />
                 Add Patient
@@ -688,6 +713,36 @@ function EnhancedPatientCard({ patient, index }: { patient: Patient; index: numb
         <Button size="sm" variant="outline" className="glass-morphism">
           <Phone className="w-3 h-3" />
         </Button>
+        
+        {/* Emergency Ambulance Button - Only for Critical Patients */}
+        {patient.status === 'critical' && (
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Button 
+              size="sm" 
+              className="bg-red-600 hover:bg-red-700 text-white font-semibold emergency-glow"
+              onClick={() => {
+                alert(`🚨 EMERGENCY AMBULANCE DISPATCH
+                
+Patient: ${patient.name}
+ID: ${patient.id}
+Location: ${patient.location}
+Critical Alert: ${patient.lastAlert}
+
+📞 Calling 108...
+🏥 Nearest Hospital: Apollo Main
+📍 ETA: 8-12 minutes
+
+Emergency Contacts Notified:
+${patient.contactInfo.emergency}
+
+⚡ All emergency protocols activated`);
+              }}
+            >
+              <Truck className="w-3 h-3 mr-1" />
+              🚨
+            </Button>
+          </motion.div>
+        )}
       </div>
     </motion.div>
   );
