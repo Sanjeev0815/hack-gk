@@ -13,6 +13,7 @@ import Pricing from "@/pages/pricing";
 import AIAssistant from "@/pages/ai-assistant";
 import Vitals from "@/pages/vitals";
 import Alerts from "@/pages/alerts";
+import PatientAnalysis from "@/pages/patient-analysis";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -29,6 +30,7 @@ function Router() {
         <Route path="/ai-assistant" component={AIAssistant} />
         <Route path="/vitals" component={Vitals} />
         <Route path="/alerts" component={Alerts} />
+        <Route path="/patient-analysis" component={PatientAnalysis} />
         <Route component={NotFound} />
       </Switch>
     </div>
