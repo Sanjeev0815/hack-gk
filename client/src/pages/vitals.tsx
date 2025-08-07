@@ -34,6 +34,22 @@ const mockData = {
       { time: "12:00", systolic: 125, diastolic: 85 },
       { time: "16:00", systolic: 120, diastolic: 80 },
       { time: "20:00", systolic: 119, diastolic: 79 }
+    ],
+    oxygen: [
+      { time: "00:00", value: 99 },
+      { time: "04:00", value: 98 },
+      { time: "08:00", value: 99 },
+      { time: "12:00", value: 97 },
+      { time: "16:00", value: 98 },
+      { time: "20:00", value: 99 }
+    ],
+    temperature: [
+      { time: "00:00", value: 98.2 },
+      { time: "04:00", value: 98.0 },
+      { time: "08:00", value: 98.4 },
+      { time: "12:00", value: 98.6 },
+      { time: "16:00", value: 98.3 },
+      { time: "20:00", value: 98.4 }
     ]
   },
   dad: {
@@ -52,6 +68,22 @@ const mockData = {
       { time: "12:00", systolic: 145, diastolic: 95 },
       { time: "16:00", systolic: 140, diastolic: 90 },
       { time: "20:00", systolic: 139, diastolic: 89 }
+    ],
+    oxygen: [
+      { time: "00:00", value: 98 },
+      { time: "04:00", value: 97 },
+      { time: "08:00", value: 98 },
+      { time: "12:00", value: 96 },
+      { time: "16:00", value: 97 },
+      { time: "20:00", value: 98 }
+    ],
+    temperature: [
+      { time: "00:00", value: 98.4 },
+      { time: "04:00", value: 98.2 },
+      { time: "08:00", value: 98.6 },
+      { time: "12:00", value: 99.1 },
+      { time: "16:00", value: 98.8 },
+      { time: "20:00", value: 98.6 }
     ]
   }
 };
