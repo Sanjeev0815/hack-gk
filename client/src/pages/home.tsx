@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Play, ShieldCheck, Users, Star, Activity, Bell, Monitor, Brain, Pill, PhoneCall, Check, ArrowRight } from "lucide-react";
+import { Play, ShieldCheck, Users, Star, Activity, Bell, Monitor, Brain, Pill, PhoneCall, Check, ArrowRight, 
+         BarChart3, TrendingUp, Shield, Zap, Clock, Globe, Award, Heart, Smartphone, 
+         Cloud, Lock, Wifi, MessageCircle, Stethoscope, FileText, Calendar, Target, 
+         AlertTriangle, Bot, Wind } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import FloatingDashboard from "@/components/FloatingDashboard";
 
@@ -168,6 +171,258 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Live Statistics Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="font-poppins font-bold text-4xl text-gray-800 mb-4">Trusted by Families Across India</h2>
+            <p className="text-xl text-gray-600">Real-time health monitoring that saves lives every day</p>
+          </motion.div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { number: "50,000+", label: "Lives Protected", icon: Shield, color: "text-green-500" },
+              { number: "99.2%", label: "Uptime Reliability", icon: Zap, color: "text-blue-500" },
+              { number: "2.5 min", label: "Avg Response Time", icon: Clock, color: "text-purple-500" },
+              { number: "15+", label: "Device Integrations", icon: Smartphone, color: "text-orange-500" }
+            ].map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <motion.div
+                  key={stat.label}
+                  className="text-center"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: index * 0.1 }}
+                >
+                  <div className="relative mb-4">
+                    <Icon className={`w-12 h-12 mx-auto ${stat.color}`} />
+                    <div className="absolute -top-2 -right-2 w-6 h-6 bg-vitals-primary rounded-full flex items-center justify-center">
+                      <TrendingUp className="w-3 h-3 text-white" />
+                    </div>
+                  </div>
+                  <motion.div
+                    className="text-3xl font-bold text-gray-800 mb-2"
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
+                  >
+                    {stat.number}
+                  </motion.div>
+                  <p className="text-gray-600 font-medium">{stat.label}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Demo Section */}
+      <section className="py-20 bg-gradient-to-br from-vitals-primary/5 to-blue-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <h2 className="font-poppins font-bold text-4xl text-gray-800 mb-6">
+                See VitalsBridge in Action
+              </h2>
+              <p className="text-xl text-gray-600 mb-8">
+                Watch how our AI-powered health assistant monitors vital signs, 
+                provides instant alerts, and coordinates emergency care in real-time.
+              </p>
+              
+              <div className="space-y-4 mb-8">
+                {[
+                  { icon: Activity, text: "Real-time vital signs monitoring with smart alerts" },
+                  { icon: Brain, text: "AI-powered health analysis in multiple languages" },
+                  { icon: MessageCircle, text: "Instant family and doctor notifications" },
+                  { icon: Shield, text: "24/7 emergency response coordination" }
+                ].map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.div
+                      key={index}
+                      className="flex items-center space-x-3"
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                    >
+                      <div className="w-8 h-8 bg-vitals-primary rounded-lg flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-white" />
+                      </div>
+                      <span className="text-gray-700">{item.text}</span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+              
+              <Button className="bg-vitals-primary text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-600 transition-all shadow-lg">
+                <Play className="w-5 h-5 mr-2" />
+                Watch 3-Min Demo
+              </Button>
+            </motion.div>
+            
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="bg-white rounded-3xl p-8 shadow-2xl">
+                <div className="flex items-center space-x-3 mb-6">
+                  <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                  <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                  <span className="text-gray-500 ml-4">VitalsBridge Demo</span>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <AlertTriangle className="w-5 h-5 text-red-500" />
+                      <span className="font-semibold text-red-700">Critical Alert</span>
+                    </div>
+                    <p className="text-red-600 text-sm">Mr. Rajesh - BP: 180/110 • Heart Rate: 120</p>
+                    <p className="text-xs text-red-500 mt-1">Emergency contacts notified • Ambulance dispatched</p>
+                  </div>
+                  
+                  <div className="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <Heart className="w-5 h-5 text-green-500" />
+                      <span className="font-semibold text-green-700">Normal Status</span>
+                    </div>
+                    <p className="text-green-600 text-sm">Mrs. Priya - All vitals within range</p>
+                    <p className="text-xs text-green-500 mt-1">Medication reminder sent • Next checkup scheduled</p>
+                  </div>
+                  
+                  <div className="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-lg">
+                    <div className="flex items-center space-x-2 mb-2">
+                      <Bot className="w-5 h-5 text-blue-500" />
+                      <span className="font-semibold text-blue-700">AI Assistant</span>
+                    </div>
+                    <p className="text-blue-600 text-sm">"Based on your symptoms, I recommend scheduling a consultation within 24 hours."</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Health Conditions Coverage */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="font-poppins font-bold text-4xl text-gray-800 mb-4">
+              Comprehensive Health Condition Support
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Specialized monitoring and care protocols for the most common health conditions affecting Indian families
+            </p>
+          </motion.div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { condition: "Hypertension", patients: "2.5M+", icon: Heart, color: "from-red-400 to-red-600", description: "Blood pressure monitoring with instant alerts for dangerous spikes" },
+              { condition: "Diabetes", patients: "1.8M+", icon: Target, color: "from-blue-400 to-blue-600", description: "Glucose tracking, medication reminders, and dietary guidance" },
+              { condition: "Heart Disease", patients: "950K+", icon: Activity, color: "from-purple-400 to-purple-600", description: "Cardiac rhythm monitoring and emergency response protocols" },
+              { condition: "Respiratory Issues", patients: "720K+", icon: Wind, color: "from-green-400 to-green-600", description: "Oxygen saturation tracking and breathing pattern analysis" },
+              { condition: "Elderly Care", patients: "3.2M+", icon: Shield, color: "from-orange-400 to-orange-600", description: "Comprehensive monitoring for age-related health concerns" },
+              { condition: "Mental Health", patients: "1.1M+", icon: Brain, color: "from-indigo-400 to-indigo-600", description: "Stress monitoring and emotional wellbeing support" }
+            ].map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.condition}
+                  className="glass-morphism-dark rounded-2xl p-6 hover:shadow-xl transition-all"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: index * 0.1 }}
+                  whileHover={{ y: -5 }}
+                >
+                  <div className={`w-16 h-16 bg-gradient-to-br ${item.color} rounded-2xl flex items-center justify-center mb-4`}>
+                    <Icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="font-poppins font-semibold text-xl text-gray-800 mb-2">{item.condition}</h3>
+                  <p className="text-vitals-primary font-semibold text-lg mb-3">{item.patients} patients monitored</p>
+                  <p className="text-gray-600 text-sm">{item.description}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Technology Integration Section */}
+      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="font-poppins font-bold text-4xl text-gray-800 mb-4">
+              Advanced Technology Stack
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Built with enterprise-grade security and reliability for healthcare data
+            </p>
+          </motion.div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            {[
+              { name: "AI/ML Engine", icon: Brain },
+              { name: "Cloud Infrastructure", icon: Cloud },
+              { name: "End-to-End Encryption", icon: Lock },
+              { name: "Real-time Sync", icon: Wifi },
+              { name: "Mobile First", icon: Smartphone },
+              { name: "HIPAA Compliant", icon: ShieldCheck }
+            ].map((tech, index) => {
+              const Icon = tech.icon;
+              return (
+                <motion.div
+                  key={tech.name}
+                  className="text-center"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <div className="w-16 h-16 mx-auto bg-vitals-primary/10 rounded-2xl flex items-center justify-center mb-3 hover:bg-vitals-primary/20 transition-colors">
+                    <Icon className="w-8 h-8 text-vitals-primary" />
+                  </div>
+                  <p className="text-sm font-medium text-gray-700">{tech.name}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Core Features Section */}
       <section className="py-20 bg-gradient-to-b from-white to-vitals-card-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -218,6 +473,64 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Security & Compliance Section */}
+      <section className="py-20 bg-gradient-to-br from-gray-800 to-gray-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="font-poppins font-bold text-4xl text-white mb-4">
+              Enterprise-Grade Security & Compliance
+            </h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              Your family's health data is protected by the highest security standards in healthcare technology
+            </p>
+          </motion.div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Lock,
+                title: "End-to-End Encryption",
+                description: "AES-256 encryption ensures your health data is always secure, both in transit and at rest."
+              },
+              {
+                icon: ShieldCheck,
+                title: "HIPAA Compliance",
+                description: "Fully compliant with healthcare privacy regulations, audited by third-party security firms."
+              },
+              {
+                icon: Award,
+                title: "ISO 27001 Certified",
+                description: "International security management standards for handling sensitive healthcare information."
+              }
+            ].map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  className="text-center p-8"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                >
+                  <div className="w-20 h-20 mx-auto bg-white/10 rounded-2xl flex items-center justify-center mb-6">
+                    <Icon className="w-10 h-10 text-vitals-primary" />
+                  </div>
+                  <h3 className="font-semibold text-xl text-white mb-4">{item.title}</h3>
+                  <p className="text-gray-300">{item.description}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -256,6 +569,90 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Final Call-to-Action Section */}
+      <section className="py-24 bg-gradient-to-br from-vitals-primary to-blue-700 text-white relative overflow-hidden">
+        {/* Background Animation */}
+        <div className="absolute inset-0">
+          <motion.div
+            className="absolute top-10 left-10 w-32 h-32 bg-white/5 rounded-full"
+            animate={{ y: [0, -30, 0], rotate: [0, 180, 360] }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          />
+          <motion.div
+            className="absolute bottom-20 right-20 w-24 h-24 bg-white/10 rounded-full"
+            animate={{ y: [0, -20, 0], rotate: [360, 180, 0] }}
+            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+          />
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <motion.div
+            className="text-center"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="font-poppins font-bold text-5xl mb-6">
+              Ready to Transform Your Family's Health Journey?
+            </h2>
+            <p className="text-xl text-blue-100 mb-12 max-w-3xl mx-auto">
+              Join 50,000+ families who trust VitalsBridge to monitor, protect, and care for their loved ones. 
+              Start your free trial today and experience peace of mind like never before.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
+              <Link href="/family-dashboard">
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button className="bg-white text-vitals-primary px-12 py-4 rounded-2xl font-bold text-lg hover:bg-gray-100 transition-all shadow-2xl">
+                    <Activity className="w-6 h-6 mr-3" />
+                    Start Free Trial Now
+                  </Button>
+                </motion.div>
+              </Link>
+              
+              <Link href="/ai-assistant">
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button 
+                    variant="outline" 
+                    className="border-2 border-white/30 text-white px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-white/10 transition-all backdrop-blur-sm"
+                  >
+                    <Bot className="w-6 h-6 mr-3" />
+                    Try AI Assistant
+                  </Button>
+                </motion.div>
+              </Link>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+              {[
+                { icon: Clock, text: "Setup in 5 minutes", subtext: "Quick & easy onboarding" },
+                { icon: Shield, text: "No commitment", subtext: "Cancel anytime" },
+                { icon: Heart, text: "24/7 support", subtext: "Always here to help" }
+              ].map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={index}
+                    className="flex flex-col items-center"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                  >
+                    <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                      <Icon className="w-8 h-8 text-white" />
+                    </div>
+                    <h4 className="font-semibold text-lg mb-2">{item.text}</h4>
+                    <p className="text-blue-100 text-sm">{item.subtext}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </section>
 

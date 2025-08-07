@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { HeartPulse, Menu, Phone } from "lucide-react";
+import { HeartPulse, Menu, Phone, Bot, MessageCircle, Pill, Activity, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -12,6 +12,8 @@ export default function Navigation() {
     { path: "/", label: "Home" },
     { path: "/doctor-dashboard", label: "Doctor Portal" },
     { path: "/family-dashboard", label: "Family Dashboard" },
+    { path: "/vitals", label: "Vitals" },
+    { path: "/pharmacy", label: "Pharmacy" },
     { path: "/emergency", label: "🆘 Emergency", className: "text-vitals-critical hover:text-red-600" },
   ];
 
@@ -34,7 +36,7 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => (
               <Link key={item.path} href={item.path} data-testid={`nav-${item.label.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}`}>
                 <motion.button
@@ -48,6 +50,25 @@ export default function Navigation() {
                 </motion.button>
               </Link>
             ))}
+            
+            {/* AI Assistant Button */}
+            <Link href="/ai-assistant" data-testid="nav-ai-assistant">
+              <motion.div 
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }}
+                className="relative"
+              >
+                <Button 
+                  variant="outline" 
+                  className="glass-morphism border-vitals-primary/20 text-vitals-primary hover:bg-vitals-primary hover:text-white transition-all font-medium px-4 py-2 rounded-xl flex items-center space-x-2"
+                >
+                  <Bot className="w-4 h-4" />
+                  <span className="hidden lg:inline">AI Assistant</span>
+                </Button>
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+              </motion.div>
+            </Link>
+            
             <Link href="/pricing" data-testid="nav-starttrial">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button className="bg-vitals-primary text-white hover:bg-blue-600 transition-colors font-medium px-6 py-2 rounded-xl">
@@ -90,6 +111,17 @@ export default function Navigation() {
                   </button>
                 </Link>
               ))}
+              
+              <Link href="/ai-assistant" data-testid="mobile-nav-ai-assistant">
+                <button
+                  className="text-left w-full text-vitals-primary hover:text-blue-600 transition-colors font-medium flex items-center space-x-2"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <Bot className="w-4 h-4" />
+                  <span>AI Assistant</span>
+                </button>
+              </Link>
+              
               <Link href="/pricing" data-testid="mobile-nav-starttrial">
                 <Button 
                   className="w-full bg-vitals-primary text-white hover:bg-blue-600 transition-colors font-medium"
