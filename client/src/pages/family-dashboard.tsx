@@ -10,7 +10,7 @@ const familyMembers = [
     name: "Mom",
     fullName: "Priya Sharma",
     age: 58,
-    status: "healthy",
+    status: "healthy" as const,
     avatar: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150",
     vitals: {
       heartRate: { value: 78, emoji: "❤️", status: "Normal", color: "text-vitals-healthy" },
@@ -24,7 +24,7 @@ const familyMembers = [
     name: "Dad",
     fullName: "Rajesh Kumar",
     age: 62,
-    status: "warning",
+    status: "warning" as const,
     avatar: "https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150",
     vitals: {
       heartRate: { value: 95, emoji: "❤️", status: "Elevated", color: "text-vitals-warning" },

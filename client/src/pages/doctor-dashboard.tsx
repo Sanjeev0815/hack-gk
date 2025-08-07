@@ -9,7 +9,7 @@ const mockPatients = [
     name: "Rajesh Kumar",
     age: 67,
     initials: "RK",
-    status: "critical",
+    status: "critical" as const,
     vitals: {
       bp: "165/95",
       hr: 92,
@@ -25,7 +25,7 @@ const mockPatients = [
     name: "Priya Sharma",
     age: 58,
     initials: "PS",
-    status: "stable",
+    status: "stable" as const,
     vitals: {
       bp: "120/80",
       hr: 78,
@@ -41,7 +41,7 @@ const mockPatients = [
     name: "Anita Gupta",
     age: 45,
     initials: "AG",
-    status: "warning",
+    status: "warning" as const,
     vitals: {
       bp: "135/85",
       hr: 82,

@@ -247,7 +247,7 @@ export default function Vitals() {
                     />
                   </LineChart>
                 ) : (
-                  <AreaChart data={mockData[selectedMember as keyof typeof mockData][selectedVital]}>
+                  <AreaChart data={mockData[selectedMember as keyof typeof mockData][selectedVital as keyof typeof mockData.mom]}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e0e7ff" />
                     <XAxis dataKey="time" stroke="#6b7280" />
                     <YAxis stroke="#6b7280" />
