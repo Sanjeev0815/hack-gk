@@ -133,43 +133,63 @@ export default function AIAssistant() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const sendMessage = () => {
-    if (!inputMessage.trim() && attachments.length === 0) return;
+  
+  const sendMessage = async () => {
+  if (!inputMessage.trim() && attachments.length === 0) return;
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      type: "user",
-      content: inputMessage,
-      timestamp: new Date(),
-      category: getMessageCategory(inputMessage),
-      attachments: attachments.length > 0 ? attachments.map(att => ({
-        ...att,
-        type: att.type as "image" | "document" | "audio"
-      })) : undefined
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    setInputMessage("");
-    setAttachments([]);
-    setShowQuickActions(false);
-    setIsTyping(true);
-
-    // Simulate AI response with realistic delay
-    setTimeout(() => {
-      setIsTyping(false);
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        type: "assistant",
-        content: getEnhancedAIResponse(inputMessage, selectedSpecialty),
-        timestamp: new Date(),
-        category: getMessageCategory(inputMessage),
-        priority: getPriority(inputMessage),
-        actions: getResponseActions(inputMessage)
-      };
-      setMessages(prev => [...prev, assistantMessage]);
-    }, Math.random() * 2000 + 1500); // 1.5-3.5 second delay
+  const userMessage: Message = {
+    id: Date.now().toString(),
+    type: "user",
+    content: inputMessage,
+    timestamp: new Date(),
+    category: getMessageCategory(inputMessage)
   };
 
+  setMessages(prev => [...prev, userMessage]);
+  setInputMessage("");
+  setAttachments([]);
+  setShowQuickActions(false);
+  setIsTyping(true);
+
+  try {
+
+    const response = await fetch("http://localhost:8000/api/predict", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: inputMessage
+      })
+    });
+
+    const data = await response.json();
+
+    const assistantMessage: Message = {
+      id: (Date.now() + 1).toString(),
+      type: "assistant",
+      content: data.prediction || "No response from backend",
+      timestamp: new Date(),
+      category: getMessageCategory(inputMessage)
+    };
+
+    setMessages(prev => [...prev, assistantMessage]);
+
+  } catch (error) {
+
+    const errorMessage: Message = {
+      id: (Date.now() + 2).toString(),
+      type: "assistant",
+      content: "Backend connection failed",
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, errorMessage]);
+
+  }
+
+  setIsTyping(false);
+};
   const getMessageCategory = (message: string): Message['category'] => {
     const lowerMessage = message.toLowerCase();
     if (lowerMessage.includes('emergency') || lowerMessage.includes('urgent') || lowerMessage.includes('chest pain')) return 'emergency';
