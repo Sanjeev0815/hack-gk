@@ -103,7 +103,44 @@ const conversationStarters = [
   "Can you help me understand my recent lab results?",
   "I need to book an appointment with a cardiologist"
 ];
+const API = "http://localhost:8000";
 
+async function predictRisk(message:string){
+  const res = await fetch(`${API}/api/predict`,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body:JSON.stringify({ message })
+  });
+  return res.json();
+}
+
+async function sendVitals(vitals:any){
+  const res = await fetch(`${API}/api/input`,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body:JSON.stringify(vitals)
+  });
+  return res.json();
+}
+
+async function getAlerts(){
+  const res = await fetch(`${API}/api/alerts`);
+  return res.json();
+}
+
+async function getPatients(){
+  const res = await fetch(`${API}/api/patients`);
+  return res.json();
+}
+
+async function createTicket(issue:string){
+  const res = await fetch(`${API}/api/tickets`,{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body:JSON.stringify({ issue })
+  });
+  return res.json();
+}
 export default function AIAssistant() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -153,27 +190,60 @@ export default function AIAssistant() {
 
   try {
 
-    const response = await fetch("http://localhost:8000/api/predict", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: inputMessage
-      })
+  const category = getMessageCategory(inputMessage);
+  let reply = "";
+
+  if(category === "emergency"){
+
+    const data = await getAlerts();
+    reply = data.message || "Emergency alert triggered";
+
+  }
+  else if(category === "appointment"){
+
+    const data = await createTicket(inputMessage);
+    reply = data.message || "Doctor ticket created";
+
+  }
+  else if(category === "symptom"){
+
+    const data = await predictRisk(inputMessage);
+    reply = data.prediction;
+
+  }
+  else if(inputMessage.includes("vitals") || inputMessage.includes("heart rate")){
+
+    const data = await sendVitals({
+      heart_rate:120,
+      bp:"150/95",
+      oxygen:96
     });
 
-    const data = await response.json();
+    reply = data.status || "Vitals uploaded";
 
-    const assistantMessage: Message = {
-      id: (Date.now() + 1).toString(),
-      type: "assistant",
-      content: data.prediction || "No response from backend",
-      timestamp: new Date(),
-      category: getMessageCategory(inputMessage)
-    };
+  }
+  else if(inputMessage.includes("health summary") || inputMessage.includes("patient")){
 
-    setMessages(prev => [...prev, assistantMessage]);
+    const data = await getPatients();
+    reply = JSON.stringify(data);
+
+  }
+  else{
+
+    const data = await predictRisk(inputMessage);
+    reply = data.prediction;
+
+  }
+
+  const assistantMessage: Message = {
+    id:(Date.now()+1).toString(),
+    type:"assistant",
+    content:reply,
+    timestamp:new Date(),
+    category
+  };
+
+  setMessages(prev=>[...prev,assistantMessage]);
 
   } catch (error) {
 
